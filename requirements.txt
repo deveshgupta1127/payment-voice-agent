@@ -1,0 +1,15 @@
+# --- Agent core (backend/core, backend/agent.py) ---
+requests>=2.32
+pydantic>=2.7
+python-dotenv>=1.0
+anthropic>=0.116          # default LLM provider (extraction); agent degrades to rule-based NLU without a key
+# openai>=1.60            # optional: uncomment if running with LLM_PROVIDER=openai
+
+# --- Voice layer (backend/voice: FastAPI WebSocket server + Sarvam streaming clients) ---
+fastapi>=0.115
+uvicorn[standard]>=0.30
+websockets>=13.0
+
+# --- Tests & evaluation harness ---
+pytest>=8.0
+responses>=0.25

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mira — Payment Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .landing { min-height: auto; gap: 1.2rem; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    @media (max-width: 560px) { .choices { grid-template-columns: 1fr; } }
+    .choice {
+      display: block; text-decoration: none; color: var(--text);
+      border: 1px solid var(--edge); border-radius: 12px; padding: 1.1rem 1.2rem;
+      background: #10151b; transition: border-color 120ms ease, transform 120ms ease;
+    }
+    .choice:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .choice h2 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .choice p { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+    .choice .tag { display: inline-block; margin-top: 0.6rem; font-size: 0.7rem; letter-spacing: 0.6px;
+      text-transform: uppercase; color: var(--accent); }
+    .intro { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main class="card landing">
+    <header>
+      <h1>Mira · Payment Assistant</h1>
+    </header>
+    <p class="intro">
+      One agent, two ways to talk to it. Both run the same verification, security and payment
+      logic — pick whichever suits you.
+    </p>
+    <div class="choices">
+      <a class="choice" href="chat.html">
+        <h2>💬 Chat</h2>
+        <p>Type your messages. Every reply shows its round-trip latency and a behind-the-scenes
+        panel: state path, captured fields, and tool calls.</p>
+        <span class="tag">open chat →</span>
+      </a>
+      <a class="choice" href="index.html">
+        <h2>🎤 Voice</h2>
+        <p>Talk naturally with your microphone. Continuous listening, barge-in, and replies in
+        your language (English / हिंदी).</p>
+        <span class="tag">open voice →</span>
+      </a>
+    </div>
+    <p class="fineprint">
+      Prefer a terminal? <code>python cli.py</code> runs the same agent as a text REPL.
+    </p>
+  </main>
+</body>
+</html>

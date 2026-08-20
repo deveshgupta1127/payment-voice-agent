@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mira — Payment Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="chat.css" />
+</head>
+<body>
+  <main class="card chat-card">
+    <header>
+      <h1>Mira · Payment Assistant <span class="sub">chat</span></h1>
+      <div class="chat-status">
+        <span id="stateChip" class="chip">connecting…</span>
+        <span id="verifiedChip" class="chip verified" hidden>✓ verified</span>
+        <a class="chip link" href="home.html" title="Home">⌂ home</a>
+        <a class="chip link" href="index.html" title="Switch to the voice interface">🎤 voice</a>
+        <button id="newSession" class="chip link" title="Start a fresh session">↺ new session</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="chat-pane">
+        <div id="thread" class="thread" aria-live="polite">
+          <p class="hint">
+            Type below and press Enter. The conversation lives here; every turn's
+            latency and behind-the-scenes analysis appears in the panel on the right.
+          </p>
+        </div>
+        <footer class="chat-footer">
+          <input id="input" type="text" autocomplete="off"
+                 placeholder="Say hello to get started…" disabled />
+          <button id="send" disabled>Send</button>
+        </footer>
+      </section>
+
+      <aside class="telemetry-pane">
+        <div class="telemetry-header">Turn analysis</div>
+        <div id="telemetry" class="telemetry">
+          <p class="hint">Latency breakdowns, state transitions and tool calls will appear here, one card per turn.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script src="chat.js"></script>
+</body>
+</html>

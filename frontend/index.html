@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mira — Payment Assistant (voice)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>Mira · Payment Assistant <span class="sub">voice</span></h1>
+      <div class="status">
+        <a href="home.html" class="nav-link" title="Home">⌂ home</a>
+        <a href="chat.html" class="nav-link" title="Switch to the chat interface">💬 chat</a>
+        <span id="statusDot" class="dot idle"></span>
+        <span id="statusLabel">disconnected</span>
+      </div>
+    </header>
+
+    <section id="transcript" class="transcript" aria-live="polite">
+      <p class="hint">
+        Press <strong>Start</strong>, allow the microphone, and just talk —
+        the agent listens continuously and you can interrupt it mid-sentence.
+        English और हिंदी दोनों समर्थित हैं।
+      </p>
+    </section>
+
+    <div id="liveLine" class="live-line" hidden></div>
+
+    <!-- Spell mode: letters land here as the caller spells (voice plane only) -->
+    <section id="spellPanel" class="spell-panel" hidden aria-live="polite">
+      <div class="spell-head">
+        <span id="spellTitle">Spelling…</span>
+        <span class="spell-tip">say a word for each letter (“N as in Nancy”), “space” between names, “done” to finish</span>
+      </div>
+      <div id="spellLetters" class="spell-letters"></div>
+    </section>
+
+    <footer>
+      <div class="controls">
+        <button id="micButton" class="mic">Start conversation</button>
+        <button id="spellButton" class="spell" title="Spell the current value letter by letter" hidden>Spell it out</button>
+      </div>
+      <form id="typeForm" class="type-form" hidden autocomplete="off">
+        <input id="typeInput" type="text" placeholder="…or type it exactly (name, ID, number) and press Enter"
+               maxlength="80" aria-label="Type instead of speaking" />
+        <button type="submit">Send</button>
+      </form>
+      <p class="fineprint">
+        Audio streams to the server only while the session is live; nothing is recorded to disk.
+        If the microphone or voice services are unavailable, use the text CLI
+        (<code>python cli.py</code>).
+      </p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

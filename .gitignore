@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual envs
+.venv/
+venv/
+
+# Secrets / local config
+.env
+
+# Generated evaluation output (regenerate with: python -m evals.run_evals)
+evals/out/
+
+# OS noise
+Thumbs.db
+.DS_Store
